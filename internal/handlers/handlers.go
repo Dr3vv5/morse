@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"morse/internal/service"
+	"github.com/Yandex-Practicum/go1fl-sprint6-final/internal/service"
 )
 
 func findIndexFile() (string, error) {
