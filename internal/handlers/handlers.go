@@ -77,7 +77,7 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	filename := timestamp + ext
 	// Create a temporary file to save the uploaded content
-	err = os.WriteFile(filename, []byte(convertedText), 0644)
+	err = os.WriteFile(filename, []byte(convertedText), 0755)
 	if err != nil {
 		log.Printf("Error saving file: %v", err)
 		http.Error(w, "Failed to save file", http.StatusInternalServerError)

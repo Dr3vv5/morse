@@ -3,6 +3,7 @@ package service
 import (
 	"fmt"
 	"strings"
+	"unicode"
 
 	"github.com/Yandex-Practicum/go1fl-sprint6-final/pkg/morse"
 )
@@ -84,6 +85,7 @@ func ConvertTextToMorse(text string) (string, error) {
 			result += "   "
 			continue
 		}
+		char = unicode.ToUpper(char)
 		morseCode, ok := morse.DefaultMorse[char] // Convert text to Morse code using the morse package
 		if !ok {
 			return "", fmt.Errorf("invalid character: %c", char)
