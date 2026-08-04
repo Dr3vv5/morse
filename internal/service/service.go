@@ -96,10 +96,8 @@ func ConvertTextToMorse(text string) (string, error) {
 }
 
 func Conversation(input string) (string, error) {
-	isMorse, err := ValidateMorseFormat(input)
-	if err != nil {
-		return "", err
-	}
+	isMorse, _ := ValidateMorseFormat(input)
+
 	if isMorse {
 		return ConvertMorseToText(input)
 	}
